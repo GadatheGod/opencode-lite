@@ -4,18 +4,19 @@ A minimal AI coding agent for your terminal. TypeScript + Bun + ink. ~20KB bundl
 
 ## Features
 
-- **6 built-in tools:** read, write, edit, bash, glob, grep
-- **LLM providers:** OpenAI-compatible APIs, Anthropic (streaming)
+- **8 built-in tools:** read, write, edit, bash, glob, grep, list_directory, create_directory
+- **LLM providers:** OpenAI, Anthropic, Ollama, llama.cpp (streaming)
 - **MCP servers:** Connect external tool servers via STDIO transport
 - **Agent skills:** Drop `SKILL.md` files into a directory to change agent behavior
 - **Sub-agents:** `@general` and `@explore` for parallel research tasks
 - **Custom tools:** Define JavaScript functions in config
 - **Plan/Build modes:** Tab to toggle; plan mode blocks file writes and shell commands
+- **Enhanced TUI:** Proper cursor input, message scrolling (PageUp/PageDown), scrollbar, token counter, connection status
 
 ## Prerequisites
 
 - [Bun](https://bun.sh) 1.0+
-- API key for an LLM provider (OpenAI, Anthropic, or any OpenAI-compatible endpoint)
+- API key for an LLM provider (OpenAI, Anthropic) or a local server (Ollama, llama.cpp)
 - [ripgrep](https://github.com/BurntSushi/ripgrep) (optional, for the `grep` tool)
 
 ## Install
@@ -56,10 +57,12 @@ Edit `~/.config/opencode-lite/config.json`:
 
 ### Provider Options
 
-| Provider | `provider` value | API Key Env Var | Notes |
+| Provider | `provider` value | API Key | Notes |
 |---|---|---|---|
-| OpenAI | `"openai"` | `OPENAI_API_KEY` | Default |
-| Anthropic | `"anthropic"` | `ANTHROPIC_API_KEY` | Claude models |
+| OpenAI | `"openai"` | `OPENAI_API_KEY` or `apiKey` | Default |
+| Anthropic | `"anthropic"` | `ANTHROPIC_API_KEY` or `apiKey` | Claude models |
+| Ollama | `"ollama"` | None | Local, defaults to `http://127.0.0.1:11434` |
+| llama.cpp | `"llamacpp"` | None | Local, defaults to `http://127.0.0.1:8080` |
 | Any OpenAI-compatible | `"openai"` | — | Set `apiUrl` to your endpoint |
 
 ### Optional: Environment Variables
@@ -106,6 +109,13 @@ bun run --filter opencode-lite dev
 | `Tab` | Toggle plan/build mode |
 | `Enter` | Send message |
 | `Ctrl+C` | Exit |
+| `PageUp` | Scroll messages up |
+| `PageDown` | Scroll messages down |
+| `Ctrl+A` | Move cursor to line start |
+| `Ctrl+E` | Move cursor to line end |
+| `Ctrl+U` | Clear input line |
+| `Ctrl+K` | Delete from cursor to end |
+| `Ctrl+W` | Delete previous word |
 
 ### Sub-Agents
 
@@ -124,6 +134,14 @@ Invoke a sub-agent with `@general` or `@explore`:
 - **Build mode** (default): Full access to all tools including file writes and shell commands
 - **Plan mode**: Read-only. Blocks `write`, `edit`, and `bash`. Use for analyzing code before making changes.
 - Toggle with `Tab` or `/mode`
+
+### Status Bar
+
+The bottom status bar shows:
+- Connection status (green connected, yellow connecting, red error)
+- Current provider/model
+- Token usage count
+- Working directory name
 
 ## MCP Servers
 
@@ -172,7 +190,7 @@ Never use console.log in production code.
 
 ## Custom Tools
 
-Define JavaScript functions that receive `params` and return a string result:
+Define JavaScript functions that receive `params` and return a result:
 
 ```json
 {
@@ -196,7 +214,7 @@ opencode-lite/
 ├── packages/
 │   ├── core/          # LLM clients, tools, session, MCP, skills, agents
 │   │   └── src/
-│   │       ├── llm/           # OpenAI + Anthropic providers
+│   │       ├── llm/           # OpenAI + Anthropic + Ollama + llama.cpp providers
 │   │       ├── tools/         # Built-in + custom tool system
 │   │       ├── session/       # Conversation management
 │   │       ├── mcp/           # MCP client (STDIO transport)

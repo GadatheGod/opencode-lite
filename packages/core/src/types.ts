@@ -45,7 +45,7 @@ export interface ChatClient {
   chat(messages: ChatMessage[], tools: ToolDefinition[]): AsyncIterable<LLMResponse>;
 }
 
-export type ProviderName = "openai" | "anthropic";
+export type ProviderName = "openai" | "anthropic" | "ollama" | "llamacpp";
 
 export interface Config {
   provider: ProviderName;

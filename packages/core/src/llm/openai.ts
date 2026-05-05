@@ -8,7 +8,10 @@ export async function createOpenAIProvider(
   const url = baseUrl || "https://api.openai.com/v1/chat/completions";
   const key = apiKey || process.env.OPENAI_API_KEY;
 
-  if (!key) throw new Error("OpenAI API key required. Set OPENAI_API_KEY or config.apiKey");
+  // Only require key for official OpenAI API, not local endpoints
+  if (!key && !baseUrl && !process.env.OPENAI_BASE_URL) {
+    throw new Error("OpenAI API key required. Set OPENAI_API_KEY or config.apiKey");
+  }
 
   return {
     async *chat(messages: ChatMessage[], tools: ToolDefinition[]) {
@@ -35,12 +38,12 @@ export async function createOpenAIProvider(
         }));
       }
 
+      const headers: Record<string, string> = { "Content-Type": "application/json" };
+      if (key) headers.Authorization = `Bearer ${key}`;
+
       const res = await fetch(url, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${key}`,
-        },
+        headers,
         body: JSON.stringify(body),
       });
 
@@ -58,9 +61,10 @@ export async function createOpenAIProvider(
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
 
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
+      let done = false;
+      while (!done) {
+        const { done: readerDone, value } = await reader.read();
+        if (readerDone) break;
 
         jsonBuf += decoder.decode(value, { stream: true });
         const lines = jsonBuf.split("\n");
@@ -70,7 +74,7 @@ export async function createOpenAIProvider(
           const trimmed = line.trim();
           if (!trimmed || !trimmed.startsWith("data:")) continue;
           const data = trimmed.slice(5).trim();
-          if (data === "[DONE]") break;
+          if (data === "[DONE]") { done = true; break; }
 
           try {
             const parsed = JSON.parse(data);
@@ -93,8 +97,6 @@ export async function createOpenAIProvider(
                   };
                 }
                 if (tc.function?.arguments) {
-                  const existing = (toolCalls[idx].parameters as any);
-                  // Accumulate arguments string, parse later
                   (toolCalls[idx] as any)._argStr =
                     ((toolCalls[idx] as any)._argStr || "") + tc.function.arguments;
                 }

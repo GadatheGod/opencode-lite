@@ -15,16 +15,17 @@ export class ToolRegistry {
     return Array.from(this.tools.values()).map(t => t.definition);
   }
 
-  async execute(name: string, params: Record<string, unknown>): Promise<ToolResult> {
+  async execute(name: string, params: Record<string, unknown>, toolCallId?: string): Promise<ToolResult> {
+    const id = toolCallId || `result_${name}`;
     const tool = this.tools.get(name);
     if (!tool) {
-      return { id: `err_${name}`, content: `Unknown tool: ${name}`, isError: true };
+      return { id, content: `Unknown tool: ${name}`, isError: true };
     }
     try {
       const content = await tool.execute(params);
-      return { id: `result_${name}`, content };
+      return { id, content };
     } catch (err: any) {
-      return { id: `err_${name}`, content: `Tool error: ${err.message}`, isError: true };
+      return { id, content: `Tool error: ${err.message}`, isError: true };
     }
   }
 

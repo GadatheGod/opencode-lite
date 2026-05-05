@@ -1,4 +1,5 @@
-import { ChatClient, ChatMessage, ToolDefinition, ToolCall, Session } from "../index.js";
+import { ChatClient, ChatMessage, ToolDefinition, ToolCall } from "../types.js";
+import { Session } from "../session/manager.js";
 import { ToolRegistry } from "../tools/registry.js";
 
 export interface SubAgentResult {
@@ -48,9 +49,9 @@ export class SubAgent {
 
       if (toolCalls.length === 0) break;
 
-      const results = [];
+       const results = [];
       for (const tc of toolCalls) {
-        const result = await this.tools.execute(tc.name, tc.parameters);
+        const result = await this.tools.execute(tc.name, tc.parameters, tc.id);
         results.push(result);
       }
       this.session.addToolResults(results);

@@ -1,5 +1,4 @@
 import { ToolFunction, CustomToolConfig, Mode } from "../types.js";
-import { eval as bunEval } from "bun";
 
 export class CustomToolLoader {
   private tools: Map<string, ToolFunction> = new Map();
@@ -13,8 +12,9 @@ export class CustomToolLoader {
       },
       execute: async (params: Record<string, unknown>) => {
         try {
-          const result = await bunEval(config.script, { params });
-          return String(result ?? "");
+          const fn = new Function("params", `return (${config.script});`);
+          const result = await fn(params);
+          return result !== undefined && result !== null ? JSON.stringify(result) : "";
         } catch (err: any) {
           throw new Error(`Custom tool "${config.name}" error: ${err.message}`);
         }
