@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "jsx": "react-jsx",
+    "outDir": "dist",
+    "rootDir": "src",
+    "declaration": false,
+    "skipLibCheck": true
+  },
+  "extends": "../../tsconfig.json",
+  "references": [{ "path": "../core" }]
+}

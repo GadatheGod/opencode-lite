@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "gpt-4o",
+  "apiKey": "",
+  "apiUrl": "https://api.openai.com/v1/chat/completions",
+  "skillsDir": null,
+  "mcpServers": {},
+  "customTools": []
+}

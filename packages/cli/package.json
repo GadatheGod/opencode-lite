@@ -1,0 +1,22 @@
+{
+  "name": "opencode-lite",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "opencode-lite": "./dist/main.js"
+  },
+  "scripts": {
+    "build": "bun build src/main.tsx --outdir dist --target bun --external react --external ink --external @opencode-lite/core",
+    "dev": "bun run src/main.tsx"
+  },
+  "dependencies": {
+    "@opencode-lite/core": "workspace:*",
+    "ink": "^5.1.0",
+    "react": "^18.3.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.0",
+    "@types/react": "^18.3.0",
+    "typescript": "^5.8.0"
+  }
+}
