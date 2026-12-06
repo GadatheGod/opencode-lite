@@ -1,3 +1,7 @@
+<div align="center">
+<img src="assets/banner.svg" alt="opencode-lite — a code editor with an AI autocomplete popup sliding in" width="100%"/>
+</div>
+
 # opencode-lite
 
 A minimal AI coding agent for your terminal. TypeScript + Bun + ink. ~20KB bundled vs opencode's 80K+ lines.

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" width="1000" height="260">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c0f1a"/><stop offset="100%" stop-color="#05070d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="260" rx="16" fill="url(#bg)" stroke="#1e2438"/>
+
+  <text x="60" y="60" font-family="'Segoe UI',sans-serif" font-size="32" font-weight="800" fill="#7fb3ff">opencode-lite</text>
+  <text x="62" y="92" font-family="'Segoe UI',sans-serif" font-size="15" fill="#9aa3c7">A lightweight AI coding assistant — fast completion, fast generation</text>
+  <text x="62" y="120" font-family="'Segoe UI',sans-serif" font-size="13" fill="#5a6885">TypeScript · minimal footprint · stays out of your way</text>
+
+  <!-- editor window -->
+  <g transform="translate(430,60)">
+    <rect width="500" height="180" rx="10" fill="#0a0e1a" stroke="#232c48"/>
+    <line x1="0" y1="26" x2="500" y2="26" stroke="#1a2138"/>
+    <circle cx="18" cy="13" r="4" fill="#ff6b6b"/><circle cx="34" cy="13" r="4" fill="#ffb347"/><circle cx="50" cy="13" r="4" fill="#4ade80"/>
+    <g font-family="monospace" font-size="13">
+      <text x="16" y="52" fill="#5a6885">1  <tspan fill="#8b7bff">function</tspan><tspan fill="#e8eaf6"> solve(</tspan><tspan fill="#ffb347">input</tspan><tspan fill="#e8eaf6">) {</tspan></text>
+      <text x="16" y="76" fill="#5a6885">2    <tspan fill="#8b7bff">const</tspan><tspan fill="#e8eaf6"> result = </tspan></text>
+    </g>
+    <!-- blinking caret -->
+    <rect x="218" y="64" width="8" height="15" fill="#7fb3ff">
+      <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- autocomplete popup -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.3;.4;.85;1" dur="5s" repeatCount="indefinite"/>
+      <rect x="150" y="86" width="300" height="84" rx="8" fill="#141a2e" stroke="#3a4a7a"/>
+      <rect x="150" y="86" width="300" height="26" rx="8" fill="#1d2a4d"/>
+      <text x="162" y="104" font-family="monospace" font-size="12" fill="#9ddcff">input.filter(x =&gt; x.valid)</text>
+      <text x="162" y="130" font-family="monospace" font-size="12" fill="#5a6885">input.map(transform)</text>
+      <text x="162" y="152" font-family="monospace" font-size="12" fill="#5a6885">input.reduce(combine)</text>
+      <text x="398" y="104" font-family="'Segoe UI',sans-serif" font-size="10" fill="#4ade80">AI</text>
+    </g>
+
+    <!-- accepted line -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;0;1;1;0" keyTimes="0;.3;.5;.55;.85;1" dur="5s" repeatCount="indefinite"/>
+      <text x="16" y="100" font-family="monospace" font-size="13" fill="#4ade80">      input.filter(x =&gt; x.valid)</text>
+      <text x="16" y="124" font-family="monospace" font-size="13" fill="#5a6885">3    <tspan fill="#8b7bff">return</tspan><tspan fill="#e8eaf6"> result</tspan></text>
+    </g>
+  </g>
+
+  <!-- lightning accent -->
+  <path d="M 100 160 L 130 160 L 112 190 L 145 190 L 90 250 L 108 205 L 78 205 Z" fill="#ffb347" opacity=".9" transform="translate(0,-30)">
+    <animate attributeName="opacity" values=".9;.4;.9" dur="1.6s" repeatCount="indefinite"/>
+  </path>
+</svg>
